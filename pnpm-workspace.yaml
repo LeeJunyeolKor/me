@@ -7,6 +7,10 @@ allowBuilds:
   unrs-resolver: false
 # Transitive security pins. pnpm 11 reads overrides from this file, not package.json.
 # braces has no published 3.0.4, so GHSA-vfj7-8cjw-p6xm stays until upstream ships a patch.
+# glob 7.2.3 (eslint > file-entry-cache > flat-cache > rimraf@3) is inside
+# GHSA-c6wh-w8c3-cv3g (<=14.0.5). The only patched release is >=14.0.6, and
+# rimraf@3.0.2 requires glob ^7.1.3. 7.2.3 is the last 7.x, so there is no
+# safe override that stays on the callback API.
 overrides:
   postcss: 8.5.32
   source-map-js: 1.2.2
@@ -18,10 +22,15 @@ overrides:
   'postcss-selector-parser@<7.1.6': 7.1.6
   # @typescript-eslint/typescript-estree depends on minimatch ^10.2.2, which
   # resolves to 10.2.6 (GHSA-g3hv-75wg-m249). This selector replaces that 10.x
-  # copy, so 10.2.6 does not stay in the lockfile. The previous pin, 11.0.3,
-  # is inside GHSA-cf2h-pxjq-68xw (<=11.0.6), GHSA-hqmv-qgp3-jx75 (>=11.0.3),
-  # and GHSA-c859-jr93-m5j4 (<=11.0.7). 11.0.8 fixes all three and still exports
-  # minimatch.minimatch(path, pattern, { dot: true }).
+  # copy, so 10.2.6 does not stay in the lockfile. 11.0.8 fixed
+  # GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75, and GHSA-c859-jr93-m5j4, but it is
+  # inside GHSA-3924-r96c-gp9w (>=11.0.6 <=11.0.9). 11.0.10 fixes that and still
+  # exports minimatch.minimatch(path, pattern, { dot: true }).
   # Do not override 3.x: eslint 8 and its plugins call require('minimatch') as a function,
   # and minimatch 11's module export is no longer callable. 3.1.5 is below those ranges.
-  'minimatch@>=10.0.0 <11.0.8': 11.0.8
+  'minimatch@>=10.0.0 <11.0.10': 11.0.10
+  # eslint 8 depends on cross-spawn ^7.0.2, which resolves to 7.0.6.
+  # GHSA-ghv9-86vm-4v8m and GHSA-m6qr-m48x-3xhh are fixed in >=7.1.0;
+  # GHSA-w3gc-668g-rf8f needs >=7.1.1. 7.1.2 is the newest 7.x patch.
+  # Do not pin 8.x: it is ESM-only and drops the callable default export.
+  'cross-spawn@>=7.0.0 <7.1.2': 7.1.2
