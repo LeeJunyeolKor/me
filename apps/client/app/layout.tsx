@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { ogImage, siteUrl } from '@/lib/site';
+import { ogImage, rssAlternate, siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
@@ -11,7 +11,9 @@ export const metadata: Metadata = {
   authors: [{ name: 'Junyeol Lee', url: 'https://github.com/LeeJunyeolKor' }],
   creator: 'Junyeol Lee',
   metadataBase: new URL(siteUrl + '/'),
-  alternates: { canonical: './' },
+  // No relative canonical here. `./` also applied to the unmatched-route
+  // shell and resolved to /_not-found/, which is not a published URL.
+  alternates: { types: rssAlternate },
   openGraph: {
     title: 'JY / LOG',
     description: '프론트엔드, 제품, AI와 함께 일하는 방식에 대한 기록',

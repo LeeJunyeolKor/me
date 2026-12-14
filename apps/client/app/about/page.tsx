@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
-import { siteUrl } from '@/lib/site';
-export const metadata: Metadata = { title: '소개', alternates: { canonical: siteUrl + '/about/' } };
+import { indexedAlternates } from '@/lib/site';
+export const metadata: Metadata = { title: '소개', alternates: indexedAlternates('/about/') };
 export default function AboutPage() {
   return (
     <>
