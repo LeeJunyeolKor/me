@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl + '/', lastModified: updated },
     { url: siteUrl + '/about/', lastModified: updated },
-    { url: siteUrl + '/notes/', lastModified: updated },
+    // /notes/ renders the home page and is noindex, so it is not submitted.
     ...posts.map((post) => ({
       url: siteUrl + '/posts/' + post.slug + '/',
       lastModified: Number.isNaN(Date.parse(post.publishedAt)) ? updated : new Date(post.publishedAt),

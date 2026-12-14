@@ -6,7 +6,7 @@ import { ArticleMarkdown } from '@/components/article-markdown';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { getAdjacentPosts, getAllPosts, getPostBySlug } from '@/lib/posts';
-import { ogImage, siteUrl } from '@/lib/site';
+import { indexedAlternates, ogImage, siteUrl } from '@/lib/site';
 import { tableOfContents } from '@/lib/toc';
 
 type PostPageProps = {
@@ -33,9 +33,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   return {
     title: post.title,
     description: post.description,
-    alternates: {
-      canonical: `${siteUrl}/posts/${post.slug}/`,
-    },
+    alternates: indexedAlternates(`/posts/${post.slug}/`),
     openGraph: {
       type: 'article',
       title: post.title,

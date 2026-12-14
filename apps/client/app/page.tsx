@@ -1,7 +1,15 @@
+import type { Metadata } from 'next';
+
 import { PostIndex } from '@/components/post-index';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { getSearchPosts } from '@/lib/search';
+import { indexedAlternates } from '@/lib/site';
+
+export const metadata: Metadata = {
+  alternates: indexedAlternates('/'),
+};
+
 export default function Home() {
   return (
     <>

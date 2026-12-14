@@ -10,3 +10,15 @@ export const ogImage = {
   alt: 'JY / LOG',
   type: 'image/png',
 };
+
+// The published feed is /feed.xml. /rss.xml is not a route.
+export const rssAlternate = {
+  'application/rss+xml': `${siteUrl}/feed.xml`,
+};
+
+export function indexedAlternates(pathname: string) {
+  return {
+    canonical: `${siteUrl}${pathname}`,
+    types: rssAlternate,
+  };
+}
